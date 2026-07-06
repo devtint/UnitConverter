@@ -26,54 +26,156 @@
 
         <!-- Tab Contents -->
         
-        <!-- Length Panel (Inch to Cm) -->
+        <!-- Length Panel -->
         <div id="panel-length" class="tab-panel active">
-            <h3>Length: Inches to Centimeters</h3>
+            <h3>Length Converter</h3>
             <div class="form-group">
-                <label for="length-inch">Enter Inch:</label>
-                <input type="number" id="length-inch" placeholder="e.g. 3">
+                <div class="input-field">
+                    <label for="length-val">Enter Value:</label>
+                    <input type="number" id="length-val" placeholder="e.g. 3" value="3">
+                </div>
+                
+                <div class="dropdowns-row">
+                    <div class="select-field">
+                        <label for="length-from">From:</label>
+                        <select id="length-from">
+                            <option value="in" selected>Inches (in)</option>
+                            <option value="cm">Centimeters (cm)</option>
+                            <option value="m">Meters (m)</option>
+                            <option value="ft">Feet (ft)</option>
+                            <option value="yd">Yards (yd)</option>
+                            <option value="km">Kilometers (km)</option>
+                            <option value="mi">Miles (mi)</option>
+                        </select>
+                    </div>
+
+                    <div class="select-field">
+                        <label for="length-to">To:</label>
+                        <select id="length-to">
+                            <option value="in">Inches (in)</option>
+                            <option value="cm" selected>Centimeters (cm)</option>
+                            <option value="m">Meters (m)</option>
+                            <option value="ft">Feet (ft)</option>
+                            <option value="yd">Yards (yd)</option>
+                            <option value="km">Kilometers (km)</option>
+                            <option value="mi">Miles (mi)</option>
+                        </select>
+                    </div>
+                </div>
+
                 <button onclick="convertLength()">Submit</button>
             </div>
-            <div id="length-result" class="result-text">Equal to -- cm</div>
+            <div id="length-result" class="result-text">Equal to 7.62 cm</div>
         </div>
 
-        <!-- Height Panel (Feet/Inches to Cm) -->
+        <!-- Height Panel -->
         <div id="panel-height" class="tab-panel">
-            <h3>Height: Feet & Inches to Centimeters</h3>
-            <div class="form-group height-inputs">
-                <div class="input-sub">
-                    <label for="height-ft">Feet:</label>
-                    <input type="number" id="height-ft" placeholder="e.g. 5">
+            <h3>Height Converter</h3>
+            <div class="form-group">
+                <div class="input-field">
+                    <label for="height-val">Enter Value:</label>
+                    <input type="number" id="height-val" placeholder="e.g. 175" value="175">
                 </div>
-                <div class="input-sub">
-                    <label for="height-in">Inches:</label>
-                    <input type="number" id="height-in" placeholder="e.g. 9">
+
+                <div class="dropdowns-row">
+                    <div class="select-field">
+                        <label for="height-from">From:</label>
+                        <select id="height-from">
+                            <option value="cm" selected>Centimeters (cm)</option>
+                            <option value="m">Meters (m)</option>
+                            <option value="ft">Feet (ft)</option>
+                            <option value="in">Inches (in)</option>
+                        </select>
+                    </div>
+
+                    <div class="select-field">
+                        <label for="height-to">To:</label>
+                        <select id="height-to">
+                            <option value="cm">Centimeters (cm)</option>
+                            <option value="m">Meters (m)</option>
+                            <option value="ft" selected>Feet (ft)</option>
+                            <option value="in">Inches (in)</option>
+                        </select>
+                    </div>
                 </div>
+
                 <button onclick="convertHeight()">Submit</button>
             </div>
-            <div id="height-result" class="result-text">Equal to -- cm</div>
+            <div id="height-result" class="result-text">Equal to 5.74 ft</div>
         </div>
 
-        <!-- Temperature Panel (Celsius to Fahrenheit) -->
+        <!-- Temperature Panel -->
         <div id="panel-temp" class="tab-panel">
-            <h3>Temperature: Celsius to Fahrenheit</h3>
+            <h3>Temperature Converter</h3>
             <div class="form-group">
-                <label for="temp-c">Enter Celsius:</label>
-                <input type="number" id="temp-c" placeholder="e.g. 100">
+                <div class="input-field">
+                    <label for="temp-val">Enter Value:</label>
+                    <input type="number" id="temp-val" placeholder="e.g. 100" value="100">
+                </div>
+
+                <div class="dropdowns-row">
+                    <div class="select-field">
+                        <label for="temp-from">From:</label>
+                        <select id="temp-from">
+                            <option value="C" selected>Celsius (°C)</option>
+                            <option value="F">Fahrenheit (°F)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+                    </div>
+
+                    <div class="select-field">
+                        <label for="temp-to">To:</label>
+                        <select id="temp-to">
+                            <option value="C">Celsius (°C)</option>
+                            <option value="F" selected>Fahrenheit (°F)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+                    </div>
+                </div>
+
                 <button onclick="convertTemp()">Submit</button>
             </div>
-            <div id="temp-result" class="result-text">Equal to -- °F</div>
+            <div id="temp-result" class="result-text">Equal to 212.00 °F</div>
         </div>
 
-        <!-- Area Panel (Acres to Sq Meters) -->
+        <!-- Area Panel -->
         <div id="panel-area" class="tab-panel">
-            <h3>Area: Acres to Square Meters</h3>
+            <h3>Area Converter</h3>
             <div class="form-group">
-                <label for="area-acre">Enter Acre:</label>
-                <input type="number" id="area-acre" placeholder="e.g. 1">
+                <div class="input-field">
+                    <label for="area-val">Enter Value:</label>
+                    <input type="number" id="area-val" placeholder="e.g. 1" value="1">
+                </div>
+
+                <div class="dropdowns-row">
+                    <div class="select-field">
+                        <label for="area-from">From:</label>
+                        <select id="area-from">
+                            <option value="ac" selected>Acres (ac)</option>
+                            <option value="m2">Square Meters (m²)</option>
+                            <option value="ft2">Square Feet (ft²)</option>
+                            <option value="ha">Hectares (ha)</option>
+                            <option value="km2">Square Kilometers (km²)</option>
+                            <option value="mi2">Square Miles (mi²)</option>
+                        </select>
+                    </div>
+
+                    <div class="select-field">
+                        <label for="area-to">To:</label>
+                        <select id="area-to">
+                            <option value="ac">Acres (ac)</option>
+                            <option value="m2" selected>Square Meters (m²)</option>
+                            <option value="ft2">Square Feet (ft²)</option>
+                            <option value="ha">Hectares (ha)</option>
+                            <option value="km2">Square Kilometers (km²)</option>
+                            <option value="mi2">Square Miles (mi²)</option>
+                        </select>
+                    </div>
+                </div>
+
                 <button onclick="convertArea()">Submit</button>
             </div>
-            <div id="area-result" class="result-text">Equal to -- m²</div>
+            <div id="area-result" class="result-text">Equal to 4046.86 m²</div>
         </div>
 
     </div>

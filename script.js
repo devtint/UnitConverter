@@ -17,71 +17,123 @@ function switchTab(tabName) {
     document.getElementById("tab-" + tabName).classList.add("active");
 }
 
-// 1. Length Conversion: Inches to Centimeters (1 inch = 2.54 cm)
+// 1. Length Conversion
 function convertLength() {
-    var inchInput = document.getElementById("length-inch").value;
-    
-    // Check if input is empty or invalid
-    if (inchInput === "") {
+    var valInput = document.getElementById("length-val").value;
+    if (valInput === "") {
         document.getElementById("length-result").innerHTML = "Please enter a value.";
         return;
     }
     
-    var inches = parseFloat(inchInput);
-    var cm = inches * 2.54;
-    
-    // Display result (rounded to 2 decimal places)
-    document.getElementById("length-result").innerHTML = "Equal to " + cm.toFixed(2) + " cm";
+    var val = parseFloat(valInput);
+    var fromUnit = document.getElementById("length-from").value;
+    var toUnit = document.getElementById("length-to").value;
+
+    // Conversion factors to meters (m)
+    var factors = {
+        m: 1.0,
+        cm: 0.01,
+        in: 0.0254,
+        ft: 0.3048,
+        yd: 0.9144,
+        km: 1000.0,
+        mi: 1609.344
+    };
+
+    var valInMeters = val * factors[fromUnit];
+    var result = valInMeters / factors[toUnit];
+
+    // Format output unit label
+    document.getElementById("length-result").innerHTML = "Equal to " + result.toFixed(4) + " " + toUnit;
 }
 
-// 2. Height Conversion: Feet & Inches to Centimeters (1 ft = 30.48 cm, 1 in = 2.54 cm)
+// 2. Height Conversion
 function convertHeight() {
-    var ftInput = document.getElementById("height-ft").value;
-    var inInput = document.getElementById("height-in").value;
-    
-    // Default to 0 if field is left empty
-    var ft = ftInput === "" ? 0 : parseFloat(ftInput);
-    var inches = inInput === "" ? 0 : parseFloat(inInput);
-    
-    if (ftInput === "" && inInput === "") {
-        document.getElementById("height-result").innerHTML = "Please enter feet or inches.";
+    var valInput = document.getElementById("height-val").value;
+    if (valInput === "") {
+        document.getElementById("height-result").innerHTML = "Please enter a value.";
         return;
     }
     
-    var totalCm = (ft * 30.48) + (inches * 2.54);
-    
-    // Display result (rounded to 2 decimal places)
-    document.getElementById("height-result").innerHTML = "Equal to " + totalCm.toFixed(2) + " cm";
+    var val = parseFloat(valInput);
+    var fromUnit = document.getElementById("height-from").value;
+    var toUnit = document.getElementById("height-to").value;
+
+    // Conversion factors to meters (m)
+    var factors = {
+        cm: 0.01,
+        m: 1.0,
+        ft: 0.3048,
+        in: 0.0254
+    };
+
+    var valInMeters = val * factors[fromUnit];
+    var result = valInMeters / factors[toUnit];
+
+    document.getElementById("height-result").innerHTML = "Equal to " + result.toFixed(4) + " " + toUnit;
 }
 
-// 3. Temperature Conversion: Celsius to Fahrenheit (F = C * 9/5 + 32)
+// 3. Temperature Conversion
 function convertTemp() {
-    var cInput = document.getElementById("temp-c").value;
-    
-    if (cInput === "") {
+    var valInput = document.getElementById("temp-val").value;
+    if (valInput === "") {
         document.getElementById("temp-result").innerHTML = "Please enter a value.";
         return;
     }
     
-    var celsius = parseFloat(cInput);
-    var fahrenheit = (celsius * 9 / 5) + 32;
-    
-    // Display result
-    document.getElementById("temp-result").innerHTML = "Equal to " + fahrenheit.toFixed(2) + " °F";
+    var temp = parseFloat(valInput);
+    var fromUnit = document.getElementById("temp-from").value;
+    var toUnit = document.getElementById("temp-to").value;
+
+    // Convert to Celsius first
+    var tempInC;
+    if (fromUnit === "C") {
+        tempInC = temp;
+    } else if (fromUnit === "F") {
+        tempInC = (temp - 32) * 5 / 9;
+    } else if (fromUnit === "K") {
+        tempInC = temp - 273.15;
+    }
+
+    // Convert from Celsius to target unit
+    var result;
+    if (toUnit === "C") {
+        result = tempInC;
+    } else if (toUnit === "F") {
+        result = (tempInC * 9 / 5) + 32;
+    } else if (toUnit === "K") {
+        result = tempInC + 273.15;
+    }
+
+    var unitLabel = toUnit === "C" ? "°C" : (toUnit === "F" ? "°F" : "K");
+    document.getElementById("temp-result").innerHTML = "Equal to " + result.toFixed(2) + " " + unitLabel;
 }
 
-// 4. Area Conversion: Acres to Square Meters (1 acre = 4046.86 m²)
+// 4. Area Conversion
 function convertArea() {
-    var acreInput = document.getElementById("area-acre").value;
-    
-    if (acreInput === "") {
+    var valInput = document.getElementById("area-val").value;
+    if (valInput === "") {
         document.getElementById("area-result").innerHTML = "Please enter a value.";
         return;
     }
     
-    var acres = parseFloat(acreInput);
-    var sqMeters = acres * 4046.86;
-    
-    // Display result
-    document.getElementById("area-result").innerHTML = "Equal to " + sqMeters.toFixed(2) + " m²";
+    var val = parseFloat(valInput);
+    var fromUnit = document.getElementById("area-from").value;
+    var toUnit = document.getElementById("area-to").value;
+
+    // Conversion factors to square meters (m²)
+    var factors = {
+        m2: 1.0,
+        ft2: 0.09290304,
+        ac: 4046.8564224,
+        ha: 10000.0,
+        km2: 1000000.0,
+        mi2: 2589988.110336
+    };
+
+    var valInSqMeters = val * factors[fromUnit];
+    var result = valInSqMeters / factors[toUnit];
+
+    var formattedToUnit = toUnit === "m2" ? "m²" : (toUnit === "ft2" ? "ft²" : (toUnit === "km2" ? "km²" : (toUnit === "mi2" ? "mi²" : toUnit)));
+    document.getElementById("area-result").innerHTML = "Equal to " + result.toFixed(4) + " " + formattedToUnit;
 }

@@ -90,33 +90,51 @@ header h1 {
     font-size: 18px;
 }
 
-/* Input Fields and Buttons */
+/* Input Fields, Dropdowns and Buttons */
 .form-group {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 16px;
     margin: 20px 0;
-    flex-wrap: wrap;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dropdowns-row {
+    display: flex;
+    gap: 15px;
+}
+
+.select-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
 }
 
 .form-group label {
-    font-size: 15px;
+    font-size: 14px;
     color: #495057;
-    font-weight: 500;
+    font-weight: bold;
 }
 
-.form-group input {
-    flex: 1;
-    min-width: 100px;
+.form-group input, 
+.form-group select {
     padding: 10px;
     font-size: 15px;
     border: 1px solid #ced4da;
     border-radius: 4px;
     outline: none;
+    background-color: #ffffff;
     transition: border-color 0.2s;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
     border-color: #228be6;
 }
 
@@ -125,11 +143,12 @@ button {
     background-color: #228be6;
     color: #ffffff;
     border: none;
-    padding: 10px 16px;
+    padding: 12px 16px;
     font-size: 15px;
     font-weight: bold;
     border-radius: 4px;
     cursor: pointer;
+    margin-top: 5px;
     transition: background-color 0.2s;
 }
 
