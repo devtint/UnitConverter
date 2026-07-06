@@ -1,0 +1,165 @@
+/* General Page Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main Container Card */
+.converter-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    border: 1px solid #e1e4e8;
+}
+
+/* Header & Student Info */
+header {
+    text-align: center;
+    border-bottom: 2px solid #eaeaea;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #333333;
+    margin: 0 0 8px 0;
+}
+
+.student-info p {
+    font-size: 14px;
+    color: #666666;
+    margin: 4px 0;
+}
+
+/* Tab Layout */
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    background-color: #f1f3f5;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #495057;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tab-btn:hover {
+    background-color: #e9ecef;
+}
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #228be6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Tab Content Panels */
+.tab-panel {
+    display: none;
+    padding: 10px 0;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.tab-panel h3 {
+    margin-top: 0;
+    color: #343a40;
+    font-size: 18px;
+}
+
+/* Input Fields and Buttons */
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.form-group label {
+    font-size: 15px;
+    color: #495057;
+    font-weight: 500;
+}
+
+.form-group input {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #228be6;
+}
+
+/* Button style */
+button {
+    background-color: #228be6;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #1c7ed6;
+}
+
+/* Height specific input layout */
+.height-inputs {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.input-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+/* Results text display */
+.result-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2b8a3e;
+    background-color: #ebfbee;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px dashed #40c057;
+    margin-top: 15px;
+    text-align: center;
+}

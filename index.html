@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - Lab 03</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="converter-box">
+        <header>
+            <h1>Measurement Converter</h1>
+            <div class="student-info">
+                <p><strong>Tint Naing Win</strong></p>
+                <p>Student ID: 240702404713</p>
+            </div>
+        </header>
+
+        <!-- Tab Buttons -->
+        <div class="tabs">
+            <button id="tab-length" class="tab-btn active" onclick="switchTab('length')">Length</button>
+            <button id="tab-height" class="tab-btn" onclick="switchTab('height')">Height</button>
+            <button id="tab-temp" class="tab-btn" onclick="switchTab('temp')">Temperature</button>
+            <button id="tab-area" class="tab-btn" onclick="switchTab('area')">Area</button>
+        </div>
+
+        <!-- Tab Contents -->
+        
+        <!-- Length Panel (Inch to Cm) -->
+        <div id="panel-length" class="tab-panel active">
+            <h3>Length: Inches to Centimeters</h3>
+            <div class="form-group">
+                <label for="length-inch">Enter Inch:</label>
+                <input type="number" id="length-inch" placeholder="e.g. 3">
+                <button onclick="convertLength()">Submit</button>
+            </div>
+            <div id="length-result" class="result-text">Equal to -- cm</div>
+        </div>
+
+        <!-- Height Panel (Feet/Inches to Cm) -->
+        <div id="panel-height" class="tab-panel">
+            <h3>Height: Feet & Inches to Centimeters</h3>
+            <div class="form-group height-inputs">
+                <div class="input-sub">
+                    <label for="height-ft">Feet:</label>
+                    <input type="number" id="height-ft" placeholder="e.g. 5">
+                </div>
+                <div class="input-sub">
+                    <label for="height-in">Inches:</label>
+                    <input type="number" id="height-in" placeholder="e.g. 9">
+                </div>
+                <button onclick="convertHeight()">Submit</button>
+            </div>
+            <div id="height-result" class="result-text">Equal to -- cm</div>
+        </div>
+
+        <!-- Temperature Panel (Celsius to Fahrenheit) -->
+        <div id="panel-temp" class="tab-panel">
+            <h3>Temperature: Celsius to Fahrenheit</h3>
+            <div class="form-group">
+                <label for="temp-c">Enter Celsius:</label>
+                <input type="number" id="temp-c" placeholder="e.g. 100">
+                <button onclick="convertTemp()">Submit</button>
+            </div>
+            <div id="temp-result" class="result-text">Equal to -- °F</div>
+        </div>
+
+        <!-- Area Panel (Acres to Sq Meters) -->
+        <div id="panel-area" class="tab-panel">
+            <h3>Area: Acres to Square Meters</h3>
+            <div class="form-group">
+                <label for="area-acre">Enter Acre:</label>
+                <input type="number" id="area-acre" placeholder="e.g. 1">
+                <button onclick="convertArea()">Submit</button>
+            </div>
+            <div id="area-result" class="result-text">Equal to -- m²</div>
+        </div>
+
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
